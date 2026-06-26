@@ -1,0 +1,305 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WeatherCast – Live Weather Forecast</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<div id="ptc"></div>
+<div id="bgfx"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<header class="navbar" id="navbar">
+  <div class="nvc">
+    <div class="nlogo" onclick="scrollTo({top:0,behavior:'smooth'})">
+      <i class="fas fa-cloud-sun"></i><span>WeatherCast</span>
+    </div>
+    <nav class="nlinks" id="nlinks">
+      <a href="#home" class="nlink active">Home</a>
+      <a href="#forecast-sec" class="nlink">Forecast</a>
+      <a href="#highlights-sec" class="nlink">Highlights</a>
+      <a href="#cities-sec" class="nlink">Cities</a>
+      <a href="#faq-sec" class="nlink">FAQ</a>
+      <a href="#about-sec" class="nlink">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="pill-btn" id="geoBtn" title="Use my location"><i class="fas fa-location-crosshairs"></i><span>Location</span></button>
+      <button class="pill-btn" id="unitBtn" title="Switch temperature unit"><span id="unitLabel">°C</span></button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+    </div>
+    <button class="hmbg" id="hmbg" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="greeting" id="greeting">Good Morning</p>
+        <h1 class="htitle">Your Sky,<br/><span class="acc">Decoded.</span></h1>
+        <p class="hsub" id="dtDisplay"></p>
+        <div class="hero-meta">
+          <div class="meta-chip"><i class="fas fa-clock"></i><span id="liveTimeChip">Live updates enabled</span></div>
+          <div class="meta-chip"><i class="fas fa-shield-heart"></i>Weather alerts UI</div>
+          <div class="meta-chip"><i class="fas fa-chart-line"></i>Trends & insights</div>
+        </div>
+      </div>
+      <div class="hero-illo">
+        <div class="worb" id="heroOrb"><i class="fas fa-sun"></i></div>
+        <div class="oring"></div>
+        <div class="oring"></div>
+        <div class="oring"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ssec">
+    <div class="scon">
+      <div class="swrap">
+        <div class="sig">
+          <i class="fas fa-search sico"></i>
+          <input class="sinput" id="cityInput" type="text" placeholder="Search any city worldwide…" autocomplete="off"/>
+          <button class="sbtn" id="searchBtn">
+            <i class="fas fa-magnifying-glass"></i>
+            <span id="btnTxt">Search</span>
+          </button>
+        </div>
+        <div class="sdrop" id="sdrop"></div>
+      </div>
+
+      <div class="search-tools">
+        <div class="recent" id="recentBar"></div>
+        <div class="favorites-bar" id="favoritesBar"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="csec" id="csec" style="display:none">
+
+    <div class="wgrid reveal">
+      <div class="cwc" id="cwc">
+        <div class="skeleton" id="cwSkel">
+          <div class="skl sk-ttl"></div><div class="skl sk-tmp"></div>
+          <div class="skl sk-sb"></div><div class="skl sk-sb" style="width:50%"></div>
+        </div>
+        <div id="cwData" style="display:none">
+          <div class="cwtop">
+            <div>
+              <div class="cwcity" id="cwCity"></div>
+              <div class="cwcountry" id="cwCountry"></div>
+            </div>
+            <button class="rbtn" id="rbtn" title="Refresh"><i class="fas fa-sync-alt"></i></button>
+          </div>
+          <div class="cwmain">
+            <div class="cwtb">
+              <img class="cwico" id="cwIco" src="" alt=""/>
+              <div class="cwtemp" id="cwTemp"></div>
+            </div>
+            <div>
+              <div class="cwcond" id="cwCond"></div>
+              <div class="cwfeel" id="cwFeel"></div>
+            </div>
+            <div class="cwactions">
+              <button class="pill-btn" id="favBtn"><i class="fas fa-heart"></i><span>Save</span></button>
+              <button class="pill-btn" id="shareBtn"><i class="fas fa-share-nodes"></i><span>Share</span></button>
+            </div>
+          </div>
+          <div class="cwstats">
+            <div class="cwstat"><i class="fas fa-tint"></i><div><span id="cwHum"></span><small>Humidity</small></div></div>
+            <div class="cwstat"><i class="fas fa-wind"></i><div><span id="cwWind"></span><small>Wind</small></div></div>
+            <div class="cwstat"><i class="fas fa-compress-arrows-alt"></i><div><span id="cwPres"></span><small>Pressure</small></div></div>
+            <div class="cwstat"><i class="fas fa-eye"></i><div><span id="cwVis"></span><small>Visibility</small></div></div>
+          </div>
+          <div class="cwupd" id="cwUpd"></div>
+        </div>
+      </div>
+
+      <div class="spanel">
+        <div class="hcard">
+          <div class="skeleton" id="uvSkel"><div class="skl sk-sb"></div><div class="skl sk-ttl"></div></div>
+          <div id="uvData" style="display:none">
+            <div class="hch"><i class="fas fa-sun"></i>UV Index</div>
+            <div class="hcv" id="uvVal"></div>
+            <div class="uvbar"><div class="uvfill" id="uvFill"></div></div>
+            <div class="hcl" id="uvLbl"></div>
+          </div>
+        </div>
+        <div class="hcard">
+          <div class="skeleton" id="aqiSkel"><div class="skl sk-sb"></div><div class="skl sk-ttl"></div></div>
+          <div id="aqiData" style="display:none">
+            <div class="hch"><i class="fas fa-lungs"></i>Air Quality</div>
+            <div class="hcv" id="aqiVal"></div>
+            <div class="hcl" id="aqiLbl"></div>
+            <div class="aqi-bar"><div class="aqi-fill" id="aqiFill"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="alertSec" class="alertsec reveal" style="display:none">
+      <div class="stitle">⚠ Weather Alerts</div>
+      <div id="alertList"></div>
+    </div>
+
+    <section class="hlsec reveal" id="highlights-sec">
+      <div class="stitle">Today's Highlights</div>
+      <div class="sec-sub">Quick-glance insight cards for atmospheric conditions, rain chance, and day/night cycles.</div>
+      <div class="hlgrid" id="hlgrid">
+        <div class="hlcard skeleton"><div class="skl sk-sb"></div><div class="skl sk-ttl"></div></div>
+        <div class="hlcard skeleton"><div class="skl sk-sb"></div><div class="skl sk-ttl"></div></div>
+        <div class="hlcard skeleton"><div class="skl sk-sb"></div><div class="skl sk-ttl"></div></div>
+        <div class="hlcard skeleton"><div class="skl sk-sb"></div><div class="skl sk-ttl"></div></div>
+        <div class="hlcard skeleton"><div class="skl sk-sb"></div><div class="skl sk-ttl"></div></div>
+        <div class="hlcard skeleton"><div class="skl sk-sb"></div><div class="skl sk-ttl"></div></div>
+      </div>
+    </section>
+
+    <section class="metrics-sec reveal" id="metrics-sec">
+      <div class="stitle">Detailed Weather Metrics</div>
+      <div class="metrics-grid" id="metricsGrid"></div>
+    </section>
+
+    <section class="hrsec reveal">
+      <div class="stitle">24-Hour Forecast</div>
+      <div class="sec-sub">Scroll horizontally to inspect the next 24 hours of expected temperature and rain chance.</div>
+      <div class="hrscroll" id="hrscroll"></div>
+    </section>
+
+    <section class="charts-sec reveal" id="charts-sec">
+      <div class="stitle">Weather Trends</div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-head"><h4>Temperature Trend</h4><span>Next 12 hours</span></div>
+          <div class="chart-wrap"><svg class="chart-svg" id="tempChart" viewBox="0 0 320 180" preserveAspectRatio="none"></svg></div>
+          <div class="chart-labels" id="tempLabels"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head"><h4>Humidity Trend</h4><span>Next 12 hours</span></div>
+          <div class="chart-wrap"><svg class="chart-svg" id="humChart" viewBox="0 0 320 180" preserveAspectRatio="none"></svg></div>
+          <div class="chart-labels" id="humLabels"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head"><h4>Wind Trend</h4><span>Next 12 hours</span></div>
+          <div class="chart-wrap"><svg class="chart-svg" id="windChart" viewBox="0 0 320 180" preserveAspectRatio="none"></svg></div>
+          <div class="chart-labels" id="windLabels"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fcsec reveal" id="forecast-sec">
+      <div class="stitle">7-Day Forecast</div>
+      <div class="fcgrid" id="fcgrid"></div>
+    </section>
+
+    <section class="cities-sec reveal" id="cities-sec">
+      <div class="stitle">Popular Cities Weather</div>
+      <div class="city-grid" id="popularCitiesGrid"></div>
+    </section>
+
+    <section class="tips-sec reveal" id="tips-sec">
+      <div class="stitle">Weather Tips</div>
+      <div class="tips-grid" id="tipsGrid"></div>
+    </section>
+
+    <section class="news-sec reveal" id="news-sec">
+      <div class="stitle">Weather News</div>
+      <div class="news-grid" id="newsGrid"></div>
+    </section>
+
+    <section class="faq-sec reveal" id="faq-sec">
+      <div class="stitle">Frequently Asked Questions</div>
+      <div id="faqList"></div>
+    </section>
+
+  </section>
+
+  <div class="empty" id="emptyState">
+    <div class="empty-ico"><i class="fas fa-cloud-sun-rain"></i></div>
+    <h2>Discover Your Weather</h2>
+    <p>Search any city above to get real-time conditions, hourly forecasts, air quality, highlights, weather metrics, trends, and a 7-day outlook.</p>
+  </div>
+
+  <div class="err" id="errState">
+    <div class="err-ico"><i class="fas fa-triangle-exclamation"></i></div>
+    <h3 id="errTitle">City not found</h3>
+    <p id="errMsg"></p>
+    <button class="retrybtn" id="retryBtn">Try Again</button>
+  </div>
+</main>
+
+<section class="about-sec" id="about-sec">
+  <div class="about-inner">
+    <div class="about-left">
+      <h2>Real-time weather <span>for everyone</span></h2>
+      <p>WeatherCast delivers accurate, hyper-local weather data powered by WeatherAPI.com. From current conditions to 7-day forecasts, UV index, air quality, and weather alerts — all in one beautiful dashboard.</p>
+      <p>Data refreshes automatically every 10 minutes so you're always up to date, now with favorites, dynamic themes, trend charts, and recent search intelligence.</p>
+      <div class="about-stats">
+        <div class="astat"><div class="astat-n">7</div><div class="astat-l">Day Forecast</div></div>
+        <div class="astat"><div class="astat-n">24h</div><div class="astat-l">Hourly Data</div></div>
+        <div class="astat"><div class="astat-n">AQI</div><div class="astat-l">Air Quality</div></div>
+        <div class="astat"><div class="astat-n">10m</div><div class="astat-l">Auto Refresh</div></div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="afeature"><i class="fas fa-bolt"></i><h4>Real-Time Data</h4><p>Live conditions updated every 10 minutes from global stations.</p></div>
+      <div class="afeature"><i class="fas fa-wind"></i><h4>Wind & Pressure</h4><p>Full wind compass, speed, direction, and pressure trends.</p></div>
+      <div class="afeature"><i class="fas fa-sun"></i><h4>UV & Sun</h4><p>UV index, sunrise & sunset times for your exact location.</p></div>
+      <div class="afeature"><i class="fas fa-lungs"></i><h4>Air Quality</h4><p>US EPA index with plain-language health guidance.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="finner">
+    <div>
+      <div class="fbrand"><i class="fas fa-cloud-sun"></i>WeatherCast</div>
+      <div class="fdesc">Premium real-time weather forecasts powered by WeatherAPI.com. Beautiful, fast, responsive, and enriched with favorites, forecast trends, and a premium weather dashboard experience.</div>
+      <div class="fdesc" style="margin-top:8px;font-size:.78rem;">Created by Ashutosh Nishad</div>
+      <div class="fsocial">
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>Navigation</h4>
+      <a href="#home">Home</a>
+      <a href="#forecast-sec">7-Day Forecast</a>
+      <a href="#highlights-sec">Highlights</a>
+      <a href="#faq-sec">FAQ</a>
+    </div>
+    <div class="fcol">
+      <h4>Features</h4>
+      <a href="#charts-sec">Weather Trends</a>
+      <a href="#cities-sec">Popular Cities</a>
+      <a href="#tips-sec">Weather Tips</a>
+      <a href="#news-sec">Weather News</a>
+      <a href="#about-sec">About</a>
+    </div>
+    <div class="fcol">
+      <h4>Resources</h4>
+      <a href="https://www.weatherapi.com" target="_blank">WeatherAPI.com</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Support Center</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Status</a>
+    </div>
+  </div>
+  <div class="fbot">
+    <div class="fcopy">&copy; 2026 WeatherCast. All rights reserved.</div>
+    <div class="fpow">Powered by <a href="https://www.weatherapi.com" target="_blank">WeatherAPI.com</a></div>
+  </div>
+</footer>
+
+<button class="stbtn" id="stbtn" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+
+<script src="script.js"></script>
+</body>
+</html>
+
